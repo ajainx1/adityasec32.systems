@@ -124,8 +124,7 @@ export default function Footer() {
           <h4 className="text-xs font-bold font-mono uppercase tracking-widest text-slate-200">Legal &amp; Security</h4>
           <ul className="space-y-2 text-xs font-mono">
             <li><a href="/.well-known/security.txt" className="hover:text-emerald-400 transition-colors">security.txt Policy</a></li>
-            <li><a href="https://cyberkarma.me/privacy/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
-            <li><a href="https://cyberkarma.me/terms/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+            <li><a href="https://cyberkarma.me/privacy.html" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
             <li><a href="mailto:contact@adityasec32.systems" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5"><Mail size={12} /> contact@adityasec32.systems</a></li>
           </ul>
         </div>
@@ -136,7 +135,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} Aditya Jain. All rights reserved. Cybersecurity Engineer &amp; NGFW Architect.</span>
         <div className="flex items-center gap-4">
           <a href="/.well-known/security.txt" className="hover:underline text-emerald-400">Security Disclosure</a>
-          <a href="https://cyberkarma.me/privacy/" className="hover:underline">Privacy</a>
+          <a href="https://cyberkarma.me/privacy.html" className="hover:underline">Privacy</a>
           <a href="mailto:contact@adityasec32.systems" className="hover:underline">Contact</a>
         </div>
       </div>

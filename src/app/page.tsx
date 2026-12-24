@@ -1879,8 +1879,7 @@ export default function Home() {
             <div className="flex items-center gap-4 flex-wrap">
               <a href="#about">About</a>
               <a href="https://adityasec32.systems">AdityaSec</a>
-              <a href="https://cyberkarma.me/privacy/">CyberKarma privacy</a>
-              <a href="https://cyberkarma.me/terms/">CyberKarma terms</a>
+              <a href="https://cyberkarma.me/privacy.html">CyberKarma privacy</a>
               <a href="#home" className="text-emerald-400 hover:underline">Back to top &uarr;</a>
             </div>
           </div>
