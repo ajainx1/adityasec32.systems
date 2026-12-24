@@ -222,9 +222,7 @@ body:has(.journal)>footer,body:has(.journal)>.h-1 {display:none}
 .actions>a:hover {background:#ffab94}
 .copy {margin-top:12px;color:var(--soft);font-size:14px;min-height:44px}
 .art {min-width:0;position:relative;text-align:center}
-.portrait {aspect-ratio:1;background:center/cover url('/cyber_coral_hero.jpg');border-radius:24px}
 .switch {margin:12px auto 0;background:#111820;color:white;border-color:#505661;min-height:44px}
-.portrait+.switch {position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap}
 .switch:hover {border-color:#ff886e}
 .art .scanline-effect {text-align:left;color:white}
 .scanline-effect:after {display:none}
@@ -294,3 +292,54 @@ body:has(.journal)>footer,body:has(.journal)>.h-1 {display:none}
 .journal .art input:focus-visible {outline:2px solid #ff997d}
 #projects figure a {color:#ffac98}
 #projects figure a:hover {text-decoration-thickness:2px}
+
+/* Network film and profile */
+.journal {--paper:#050d17;--signal:#78e4fc;--line:#26384b;--soft:#bdcddd}
+#home {position:relative;isolation:isolate;min-height:clamp(570px,69vh,760px);padding:68px 0}
+.network {
+  pointer-events:none;position:absolute;inset:0 calc(50% - 50vw);z-index:-1;
+  background:#050d17;overflow:hidden;
+}
+.network video {
+  position:absolute;left:72%;top:49%;height:110%;width:auto;max-width:none;
+  transform:translate(-50%,calc(-50% + var(--reveal,0) * 14%)) scale(calc(.94 + var(--reveal,0) * .1));
+  opacity:calc(.87 + var(--reveal,0) * .13);
+  mask-image:linear-gradient(90deg,transparent,black 22%,black 80%,transparent);
+}
+.network:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050d17 8%,#050d17ed 32%,transparent 66%),linear-gradient(0deg,#050d17,transparent 20%)}
+.light-theme .network {background:var(--paper)}
+.light-theme .network video {filter:invert(1) hue-rotate(180deg)}
+.light-theme .network:after {background:linear-gradient(90deg,var(--paper) 30%,transparent 70%)}
+.intro h1 {font-size:clamp(62px,7.6vw,108px);letter-spacing:-.055em}
+.intro .role {color:var(--signal);font-size:clamp(26px,2.4vw,36px)}
+.intro .lead {max-width:49ch}
+.actions>a,.journal section:not(#home) button[aria-pressed=true] {background:#82e5fc;color:#061827}
+.actions>a:hover {background:#b9f0ff}
+.motion-control {display:grid;place-items:center;position:absolute;bottom:36px;right:0;width:44px;height:44px;border-radius:50%;color:white;background:#091729cc;border:1px solid #597183}
+.art {align-self:end}
+.switch {background:#071624e6;border-color:#456275}
+.switch:hover,.motion-control:hover {border-color:#78e4fc}
+.profile-links,.profile-links a,.social,.social a {display:flex;align-items:center;gap:6px}
+.profile-links,.social {flex-wrap:wrap;gap:22px;font-size:14px;color:var(--soft);margin-top:18px}
+.profile-links .copy {margin:0}
+.profile-links a,.social a {min-height:44px}
+.profile-links a:hover,.social a:hover {text-decoration:underline}
+.social {justify-content:center;color:white}
+.social span {color:#82e5fc}
+.scope dd {color:var(--signal);font-variant-numeric:tabular-nums}
+.journal :is(section:not(#home),footer) :is(.text-emerald-400,.text-emerald-300) {color:#91def6}
+@media(max-width:820px){
+  #home {padding:42px 0 22px;gap:0;min-height:0}
+  .network video {top:auto;bottom:-50px;left:50%;height:380px;opacity:1;transform:translateX(-50%);mask-image:linear-gradient(transparent,black 26%,black 85%,transparent)}
+  .network:after {background:linear-gradient(0deg,#050d17 0%,transparent 12%)}
+  .light-theme .network:after {background:none}
+  .art {min-height:246px;display:flex;flex-direction:column;justify-content:flex-end}
+  .motion-control {display:none}
+  .intro h1 {font-size:clamp(48px,15vw,78px)}
+  .profile-links {gap:14px;font-size:13px}
+  .profile-links .copy {font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .motion-control {display:none}
+  .network video {--reveal:0}
+}

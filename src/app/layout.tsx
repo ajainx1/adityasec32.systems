@@ -95,8 +95,8 @@ export const metadata: Metadata = isCyberKarmaSite
       },
     }
   : {
-      title: "Aditya Jain — Cybersecurity Engineer | Vulnerability Management & DevSecOps | VAPT · SIEM/EDR",
-      description: "Cybersecurity engineer based in Noida, India, securing 750+ government endpoints. Vulnerability Management, DevSecOps automation, SIEM/EDR tuning, NGFW. Open to India, UAE, Singapore, UK, Germany, EU, US.",
+      title: "Aditya Jain — Security Engineer | Endpoint Security & Detection",
+      description: "Security engineer at iEnergizer in Noida, India. Endpoint investigations, detection engineering and security automation. Vulnerability Management, DevSecOps automation, SIEM/EDR tuning, NGFW. Open to India, UAE, Singapore, UK, Germany, EU, US.",
       keywords: [
         "Aditya Jain",
         "Cybersecurity Engineer",
@@ -122,7 +122,7 @@ export const metadata: Metadata = isCyberKarmaSite
         canonical: "https://adityasec32.systems",
       },
       openGraph: {
-        title: "Aditya Jain — Cybersecurity Engineer & Purple Teamer",
+        title: "Aditya Jain — Security Engineer | Endpoint Security & Detection",
         description: "750+ endpoints secured · 60% audit effort reduced · CNI threat hunter. Sanitized case studies & live engineering demos.",
         url: "https://adityasec32.systems",
         siteName: "AdityaSec Systems",
@@ -131,7 +131,7 @@ export const metadata: Metadata = isCyberKarmaSite
             url: "/og-image.jpg",
             width: 1200,
             height: 630,
-            alt: "Aditya Jain — Cybersecurity Engineer & Purple Teamer",
+            alt: "Aditya Jain — Security Engineer | Endpoint Security & Detection",
           },
         ],
         locale: "en_US",
@@ -139,7 +139,7 @@ export const metadata: Metadata = isCyberKarmaSite
       },
       twitter: {
         card: "summary_large_image",
-        title: "Aditya Jain — Cybersecurity Engineer & Purple Teamer",
+        title: "Aditya Jain — Security Engineer | Endpoint Security & Detection",
         description: "750+ endpoints secured · 60% audit effort reduced · CNI threat hunter. Sanitized case studies & live engineering demos.",
         images: ["/og-image.jpg"],
       },
@@ -364,7 +364,9 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@type": "Person",
                 name: "Aditya Jain",
-                jobTitle: "Cybersecurity Engineer",
+                jobTitle: "Security Engineer",
+                worksFor: { "@type": "Organization", name: "iEnergizer" },
+                sameAs: ["https://www.linkedin.com/in/ajainx1/", "https://github.com/ajainx1", "https://www.youtube.com/@ajainx1", "https://www.instagram.com/ajainx1/"],
                 url: "https://adityasec32.systems/",
                 address: { "@type": "PostalAddress", addressLocality: "Noida", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
               }) }}

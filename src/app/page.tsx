@@ -48,6 +48,7 @@ import {
   GraduationCap,
   Plane
 } from "lucide-react";
+import NetworkFilm from "@/components/NetworkFilm";
 import Link from "next/link";
 import TiltWrapper from "@/components/3d/TiltWrapper";
 import CyberResumeButton from "@/components/CyberResumeButton";
@@ -77,7 +78,7 @@ const COMMANDS: Record<string, string[]> = {
     '  "role": "Cybersecurity Engineer | Vulnerability Management & DevSecOps",',
     '  "sub_roles": "VAPT · SIEM/EDR · Security Automation · CNI Defense",',
     '  "experience": "4+ Years in Vulnerability Management, Remediation Orchestration & Security Automation",',
-    '  "current_role": "Security Administrator & Vulnerability Management Lead @ Ebix / NIC (MeitY Govt. of India)",',
+    '  "current_role": "Security Engineer @ iEnergizer",',
     '  "posting": "Noida, India",',
     '  "reported_impact": {',
     '    "endpoints_secured": "750+ Government Endpoints across 38 Districts",',
@@ -117,7 +118,9 @@ const COMMANDS: Record<string, string[]> = {
   ],
   exp: [
     "aditya@secops:~$ get-history",
-    "• Ebix Technologies (Client: NIC, MeitY Govt. of India) - Feb 2024 to Present",
+    "• iEnergizer — Security Engineer, Noida | Nov 2026 to Present",
+    "  Endpoint investigations, incident triage and security automation for U.S. financial services.",
+    "• Ebix Technologies (Client: NIC, MeitY Govt. of India) - Feb 2024 to Nov 2026",
     "  Role: Security Administrator & Vulnerability Management Lead (Noida, India)",
     "  - Vulnerability Management: Lead discovery, PoC validation, and de-dup across 750+ nodes; SLA tracking with NIC-CERT/SDC.",
     "  - Policy-as-Code: Engineered Python/Bash automation for 120+ CDAC/CERT-In checks via KACE UEM (-60% audit effort).",
@@ -658,7 +661,7 @@ export default function Home() {
   const [selectedProjectModal, setSelectedProjectModal] = useState<ProjectCard | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [heroView, setHeroView] = useState<'avatar' | 'terminal'>('avatar');
+  const [heroView, setHeroView] = useState<'network' | 'terminal'>('network');
 
   useEffect(() => {
     const saved = (typeof window !== 'undefined' ? localStorage.getItem('site-theme') : null) as 'dark' | 'light' | null;
@@ -839,24 +842,27 @@ export default function Home() {
       </header>
       <main className="measure" id="main-content">
         <section id="home">
+          <NetworkFilm/>
           <div className="intro">
             <div className="location"><MapPin size={15}/> Noida, India</div>
             <h1>Aditya Jain<span>.</span></h1>
-            <p className="role">Cybersecurity engineer</p>
-            <p className="lead">I help public-sector teams find vulnerabilities, prioritize fixes and verify that patches work. At Ebix Technologies, I support the National Informatics Centre across 38 districts in Bihar.</p>
+            <p className="role">Security engineer</p>
+            <p className="lead">At iEnergizer, I investigate endpoint alerts and automate security checks for a U.S. financial services organization. Previously, I helped secure 750+ government endpoints at NIC through Ebix Technologies.</p>
             <div className="actions">
               <a href="#projects">View projects <ArrowRight size={17}/></a>
               <CyberResumeButton variant="hero" showChecksum={false} />
             </div>
-            <button className="copy" onClick={copyEmailAddress}>
+            <div className="profile-links">
+              <a href="https://www.linkedin.com/in/ajainx1/">LinkedIn <ArrowUpRight size={14}/></a>
+              <a href="https://github.com/ajainx1">GitHub <ArrowUpRight size={14}/></a>
+              <button className="copy" onClick={copyEmailAddress}>
               {copiedEmail ? <Check size={15}/> : <Copy size={15}/>}
               <span aria-live="polite">{copiedEmail ? "Email copied" : "Copy email"}</span>
             </button>
+            </div>
           </div>
           <div className="art">
-            {heroView === "avatar" ? (
-              <div className="portrait" aria-hidden="true"/>
-            ) : (
+            {heroView === "terminal" && (
               /* Interactive Bash Terminal Simulator */
               <TiltWrapper tiltDeg={3}>
                 <div className="rounded-2xl border border-[#FF4B32]/35 bg-[#17191C] backdrop-blur-2xl shadow-2xl overflow-hidden font-mono text-xs shadow-black/60 scanline-effect">
@@ -921,16 +927,16 @@ export default function Home() {
               </TiltWrapper>
             )}
 
-            <button className="switch" onClick={() => setHeroView(heroView === "avatar" ? "terminal" : "avatar")}>
-              <TermIcon size={16}/>{heroView === "avatar" ? "Open interactive terminal" : "Return to illustration"}
+            <button className="switch" onClick={() => setHeroView(heroView === "network" ? "terminal" : "network")}>
+              <TermIcon size={16}/>{heroView === "network" ? "Open interactive terminal" : "Close terminal"}
             </button>
           </div>
         </section>
         <dl className="scope">
           {[
             ["4+", "Years in security operations"],
-            ["750+", "Government endpoints"],
-            ["38", "Districts covered"],
+            ["750+", "Endpoints secured at NIC"],
+            ["38", "Districts monitored"],
             ["120+", "Automated policy checks"]
           ].map(([value,label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
@@ -1249,18 +1255,29 @@ export default function Home() {
           <div className="space-y-6">
             {[
               {
-                period: "Feb 2024 — Present",
-                role: "Security Administrator & NGFW Architect",
+                period: "Nov 2026 — Present",
+                role: "Security Engineer",
+                company: "iEnergizer",
+                location: "Noida, India",
+                tags: ["CrowdStrike Falcon", "Carbon Black", "Qualys", "Microsoft Intune", "Ivanti Neurons", "Netskope"],
+                bullets: [
+                  "Investigate endpoint alerts and triage incidents for a U.S. financial services organization.",
+                  "Troubleshoot endpoint protection and vulnerability agents, enforce device security policies and automate configuration checks."
+                ]
+              },
+              {
+                period: "Feb 2024 — Nov 2026",
+                role: "Security Administrator",
                 company: "Ebix Technologies (Client: National Informatics Centre - NIC, MeitY Govt. of India)",
                 location: "Noida, India",
                 tags: ["750+ Endpoints", "Palo Alto", "Check Point", "SentinelOne", "Deep Security", "Wazuh", "KACE UEM"],
                 bullets: [
-                  "Configure default-deny policies on Palo Alto and Check Point firewalls. Review public IP exposure and harden Linux servers at the Bihar State Data Centre.",
-                  "Manage SentinelOne, Trend Micro Deep Security, Wazuh and Splunk across 750+ government endpoints. Tuning alert rules reduced false positives by 30%.",
-                  "Lead the response to CERT-In incidents. Automating more than 120 CDAC and CERT-In checks in KACE UEM reduced manual audit effort by 60%.",
-                  "Coordinate web vulnerability remediation with NIC-CERT, develop proofs of concept and review Active Directory attack paths across district networks.",
+                  "Configured default-deny policies on Palo Alto and Check Point firewalls. Reviewed public IP exposure and hardened Linux servers at the Bihar State Data Centre.",
+                  "Managed SentinelOne, Trend Micro Deep Security, Wazuh and Splunk across 750+ government endpoints.",
+                  "Led the response to CERT-In incidents. Automating more than 120 CDAC and CERT-In checks in KACE UEM reduced manual audit effort by 60%.",
+                  "Coordinated web vulnerability remediation with NIC-CERT, developed proofs of concept and reviewed Active Directory attack paths across district networks.",
                   "Built a monitoring system for video conferencing, WAN performance and portal availability in 38 districts. It helped teams detect outages sooner and document service levels.",
-                  "Train 60+ district FMS teams on firewall policies, endpoint detection and CERT-In compliance."
+                  "Trained 60+ district FMS teams on firewall policies, endpoint detection and CERT-In compliance."
                 ]
               },
               {
@@ -1282,7 +1299,7 @@ export default function Home() {
                 tags: ["24x7 CNI SOC", "Blu Sapphire SIEM", "Splunk", "+35% Detection Boost", "Malware TTPs"],
                 bullets: [
                   "Investigated threats using Blu Sapphire SIEM and Splunk in a 24-hour security operations centre.",
-                  "Tuned SIEM correlation rules and endpoint detection policies, improving the true-positive rate by 35%.",
+                  "Tuned SIEM correlation rules and endpoint detection policies, improving the true-positive rate by 35% and reducing false positives by 30%.",
                   "Reproduced malware behaviour in a sandbox and updated detection signatures based on the techniques observed."
                 ]
               },
@@ -1680,10 +1697,10 @@ export default function Home() {
 
           <div className="p-8 rounded-[24px] bg-slate-900/60 border border-emerald-500/15 backdrop-blur-xl space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
             <p>
-              <strong>At Ebix Technologies</strong>, I support NIC by configuring default-deny firewall policies (Palo Alto, Check Point, Fortinet) and managing SentinelOne, Deep Security, and Wazuh deployments across 750+ regional government endpoints.
+              <strong>At Ebix Technologies</strong>, I supported NIC by configuring default-deny firewall policies (Palo Alto, Check Point, Fortinet) and managing SentinelOne, Deep Security, and Wazuh deployments across 750+ regional government endpoints.
             </p>
             <p>
-              <strong>I coordinate incident response</strong> for CERT-In cases. My work includes Active Directory attack-path analysis (Kerberoasting, AS-REP Roasting, DCSync, Pass-the-Hash, Delegation Abuse), web &amp; infrastructure VAPT, and digital forensics.
+              <strong>I coordinated incident response</strong> for CERT-In cases. My work included Active Directory attack-path analysis (Kerberoasting, AS-REP Roasting, DCSync, Pass-the-Hash, Delegation Abuse), web &amp; infrastructure VAPT, and digital forensics.
             </p>
             <p>
               <strong>At the Nuclear Fuel Complex (DAE)</strong>, I investigated threats and analyzed malware in a 24-hour security operations centre. After I tuned SIEM correlation rules, the true-positive rate rose by 35%.
@@ -1751,6 +1768,11 @@ export default function Home() {
                 <div className="text-xs font-mono font-bold text-white">GitHub Code</div>
                 <div className="text-[11px] font-mono text-slate-400">github.com/ajainx1</div>
               </a>
+            </div>
+
+            <div className="social">
+              <a href="https://www.youtube.com/@ajainx1">YouTube <span>@ajainx1</span><ArrowUpRight size={16}/></a>
+              <a href="https://www.instagram.com/ajainx1/">Instagram <span>@ajainx1</span><ArrowUpRight size={16}/></a>
             </div>
 
             {/* Quick Contact Form */}
@@ -1877,6 +1899,8 @@ export default function Home() {
               &copy; {new Date().getFullYear()} Aditya Jain &bull; All Rights Reserved.
             </div>
             <div className="flex items-center gap-4 flex-wrap">
+              <a href="https://www.youtube.com/@ajainx1">YouTube</a>
+              <a href="https://www.instagram.com/ajainx1/">Instagram</a>
               <a href="#about">About</a>
               <a href="https://adityasec32.systems">AdityaSec</a>
               <a href="https://cyberkarma.me/privacy.html">CyberKarma privacy</a>

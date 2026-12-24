@@ -45,7 +45,7 @@ const COMMANDS = {
     '  "experience": "4+ Years Enterprise SecOps & Vulnerability Remediation",',
     '  "location": "Noida, India",',
     '  "mobility": "Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, Mumbai, Jaipur | International: UAE, Singapore, UK, Germany, EU, US",',
-    '  "current": "Security Administrator & Vulnerability Management Lead @ Ebix / NIC",',
+    '  "current": "Security Engineer @ iEnergizer",',
     '  "focus": "Vulnerability Discovery & Remediation, Policy-as-Code (KACE UEM), CI/CD Security, SIEM/EDR Detection Tuning"',
     "}"
   ],
@@ -60,7 +60,9 @@ const COMMANDS = {
   ],
   exp: [
     "aditya@secops:~$ get-history",
-    "• Ebix Technologies / NIC (Security Administrator & Vulnerability Lead) - Feb 2024 to Present",
+    "• iEnergizer — Security Engineer, Noida | Nov 2026 to Present",
+    "  Endpoint investigations, incident triage and security automation for U.S. financial services.",
+    "• Ebix Technologies / NIC (Security Administrator & Vulnerability Lead) - Feb 2024 to Nov 2026",
     "  - Lead vulnerability discovery, validation (PoC), and remediation orchestration across 750+ nodes with NIC-CERT/SDC",
     "  - Engineered Python/Bash policy-as-code enforcing 120+ CDAC/CERT-In baselines via KACE UEM (-60% audit cycle effort)",
     "  - Managed SentinelOne, Trend Micro, Wazuh/Splunk; tuned correlation rules (-30% alert fatigue)",
@@ -343,7 +345,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-7 space-y-5 text-slate-600 leading-relaxed text-base sm:text-lg">
               <p>
-                Highly capable <strong>Cybersecurity Engineer &amp; SME</strong> with <strong>4+ years of hands-on enterprise experience</strong> architecting, tuning, and defending critical IT and e-governance systems. Currently managing large-scale SecOps operations at Ebix Technologies contracted directly to the National Informatics Centre (NIC).
+                I work at <strong>iEnergizer</strong> in Noida, investigating endpoint alerts and automating security checks for a U.S. financial services organization. Previously, I supported the National Informatics Centre through Ebix Technologies.
               </p>
               <p>
                 Adept at offensive simulations (Active Directory exploitation, payload analysis, and sandbox malware replication) and defensive engineering (writing custom Wazuh/Snort IDS rules, tuning SIEM systems, and orchestrating EDR policies).
@@ -442,7 +444,18 @@ export default function Home() {
           <div className="relative border-l-2 border-black/10 ml-4 sm:ml-8 pl-8 sm:pl-10 space-y-12">
             {[
               {
-                period: "Feb 2024 – Present",
+                period: "Nov 2026 — Present",
+                role: "Security Engineer",
+                company: "iEnergizer",
+                location: "Noida, India",
+                tags: ["CrowdStrike Falcon", "Carbon Black", "Qualys", "Microsoft Intune", "Ivanti Neurons", "Netskope"],
+                bullets: [
+                  "Investigate endpoint alerts and triage incidents for a U.S. financial services organization.",
+                  "Troubleshoot endpoint protection and vulnerability agents, enforce device security policies and automate configuration checks."
+                ]
+              },
+              {
+                period: "Feb 2024 — Nov 2026",
                 role: "Security Administrator",
                 company: "Ebix Technologies (Contracted to National Informatics Centre - NIC)",
                 location: "Noida, India",
