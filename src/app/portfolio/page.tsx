@@ -43,7 +43,7 @@ const COMMANDS = {
     '  "role": "Cybersecurity Engineer | Vulnerability Management & DevSecOps",',
     '  "sub_roles": "VAPT · SIEM/EDR · Security Automation · CNI Defense",',
     '  "experience": "4+ Years Enterprise SecOps & Vulnerability Remediation",',
-    '  "location": "Patna, India (On-site: NIC MeitY) | Employer HQ: Noida",',
+    '  "location": "Noida, India",',
     '  "mobility": "Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, Mumbai, Jaipur | International: UAE, Singapore, UK, Germany, EU, US",',
     '  "current": "Security Administrator & Vulnerability Management Lead @ Ebix / NIC",',
     '  "focus": "Vulnerability Discovery & Remediation, Policy-as-Code (KACE UEM), CI/CD Security, SIEM/EDR Detection Tuning"',
@@ -95,7 +95,7 @@ const COMMANDS = {
   ],
   recruiter: [
     "aditya@secops:~$ show-recruiter-intel",
-    "• Location & Posting: Patna, India (On-site: NIC MeitY) | Employer HQ: Noida",
+    "• Location & Posting: Noida, India",
     "• Relocation Markets: Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, Mumbai, Jaipur (family base)",
     "                      International: UAE, Singapore, UK, Germany (EU Blue Card pathway), EU, US",
     "• Work Authorization: Indian citizen (Open to visa sponsorship)",
@@ -445,7 +445,7 @@ export default function Home() {
                 period: "Feb 2024 – Present",
                 role: "Security Administrator",
                 company: "Ebix Technologies (Contracted to National Informatics Centre - NIC)",
-                location: "Patna, Bihar, India",
+                location: "Noida, India",
                 tags: ["EDR Deployment", "Incidents & Forensics", "60% Audit Effort Saved", "750+ Offices"],
                 bullets: [
                   "Enterprise EDR Deployment: Architected and managed SentinelOne and Trend Micro Deep Security across 750+ regional offices, monitoring threat telemetry and tuning detection rules to neutralize emerging vectors.",

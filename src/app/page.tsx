@@ -78,7 +78,7 @@ const COMMANDS: Record<string, string[]> = {
     '  "sub_roles": "VAPT · SIEM/EDR · Security Automation · CNI Defense",',
     '  "experience": "4+ Years in Vulnerability Management, Remediation Orchestration & Security Automation",',
     '  "current_role": "Security Administrator & Vulnerability Management Lead @ Ebix / NIC (MeitY Govt. of India)",',
-    '  "posting": "Patna, India (On-site: NIC MeitY) | Employer HQ: Noida",',
+    '  "posting": "Noida, India",',
     '  "reported_impact": {',
     '    "endpoints_secured": "750+ Government Endpoints across 38 Districts",',
     '    "compliance_baselines": "120+ Policy-as-Code Checks (KACE UEM / CMDB-aligned)",',
@@ -118,7 +118,7 @@ const COMMANDS: Record<string, string[]> = {
   exp: [
     "aditya@secops:~$ get-history",
     "• Ebix Technologies (Client: NIC, MeitY Govt. of India) - Feb 2024 to Present",
-    "  Role: Security Administrator & Vulnerability Management Lead (Patna, India)",
+    "  Role: Security Administrator & Vulnerability Management Lead (Noida, India)",
     "  - Vulnerability Management: Lead discovery, PoC validation, and de-dup across 750+ nodes; SLA tracking with NIC-CERT/SDC.",
     "  - Policy-as-Code: Engineered Python/Bash automation for 120+ CDAC/CERT-In checks via KACE UEM (-60% audit effort).",
     "  - CI/CD & Secure Change Control: Git-versioned configs with peer review; staging pre-prod validation (shift-left).",
@@ -180,7 +180,7 @@ const COMMANDS: Record<string, string[]> = {
   ],
   recruiter: [
     "aditya@secops:~$ show-recruiter-intel",
-    "• Current Posting    : On-site at National Informatics Centre (MeitY), Patna (Employer HQ: Noida)",
+    "• Current Posting    : Noida, India",
     "• Relocation Markets : Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, Mumbai, Jaipur (family base)",
     "                       International: UAE, Singapore, UK, Germany (EU Blue Card pathway), EU, US",
     "• Work Authorization : Indian citizen (Open to UAE, SG, UK, Germany, and EU roles with visa sponsorship; US requires sponsorship)",
@@ -840,7 +840,7 @@ export default function Home() {
       <main className="measure" id="main-content">
         <section id="home">
           <div className="intro">
-            <div className="location"><MapPin size={15}/> Patna, India</div>
+            <div className="location"><MapPin size={15}/> Noida, India</div>
             <h1>Aditya Jain<span>.</span></h1>
             <p className="role">Cybersecurity engineer</p>
             <p className="lead">I help public-sector teams find vulnerabilities, prioritize fixes and verify that patches work. At Ebix Technologies, I support the National Informatics Centre across 38 districts in Bihar.</p>
@@ -1252,7 +1252,7 @@ export default function Home() {
                 period: "Feb 2024 — Present",
                 role: "Security Administrator & NGFW Architect",
                 company: "Ebix Technologies (Client: National Informatics Centre - NIC, MeitY Govt. of India)",
-                location: "Patna, Bihar, India",
+                location: "Noida, India",
                 tags: ["750+ Endpoints", "Palo Alto", "Check Point", "SentinelOne", "Deep Security", "Wazuh", "KACE UEM"],
                 bullets: [
                   "Configure default-deny policies on Palo Alto and Check Point firewalls. Review public IP exposure and harden Linux servers at the Bihar State Data Centre.",
@@ -1695,7 +1695,7 @@ export default function Home() {
 
           <details className="availability">
             <summary>Availability, relocation and languages</summary>
-            <p>My notice period is 60 days, negotiable. I work on site in Patna for an employer headquartered in Noida.</p>
+            <p>My notice period is 60 days, negotiable. I’m based in Noida, India.</p>
             <p>I’m open to Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, Mumbai and Jaipur, as well as the UAE, Singapore, UK, Germany, other EU countries and the US.</p>
             <p>Hindi (native) · English (professional)</p>
           </details>
@@ -1823,13 +1823,13 @@ export default function Home() {
                 </span>
               </div>
               <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
-                Cybersecurity engineering, vulnerability management and incident response in Patna, India.
+                Cybersecurity engineering, vulnerability management and incident response in Noida, India.
               </p>
               <div className="flex items-center gap-2 pt-1 font-mono text-[11px] text-emerald-400">
                 <span className="relative flex h-2 w-2">
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
                 </span>
-                <span>Patna, India</span>
+                <span>Noida, India</span>
               </div>
             </div>
 

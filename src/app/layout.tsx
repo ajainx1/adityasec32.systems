@@ -96,7 +96,7 @@ export const metadata: Metadata = isCyberKarmaSite
     }
   : {
       title: "Aditya Jain — Cybersecurity Engineer | Vulnerability Management & DevSecOps | VAPT · SIEM/EDR",
-      description: "Cybersecurity Engineer securing 750+ government endpoints & CNI. Vulnerability Management, DevSecOps automation, SIEM/EDR tuning, NGFW. Open to India, UAE, Singapore, UK, Germany, EU, US.",
+      description: "Cybersecurity engineer based in Noida, India, securing 750+ government endpoints. Vulnerability Management, DevSecOps automation, SIEM/EDR tuning, NGFW. Open to India, UAE, Singapore, UK, Germany, EU, US.",
       keywords: [
         "Aditya Jain",
         "Cybersecurity Engineer",
@@ -157,6 +157,8 @@ export const metadata: Metadata = isCyberKarmaSite
       },
       other: {
         "google-adsense-account": "ca-pub-7048440851332657",
+        "geo.placename": "Noida, India",
+        "geo.region": "IN-UP",
         "theme-color": "#020617",
       },
       appleWebApp: {
@@ -356,7 +358,16 @@ export default function RootLayout({
         <link rel="alternate" hrefLang="x-default" href="https://adityasec32.systems/" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLdApp, jsonLdOrg, jsonLdWebSite, jsonLdFAQ, jsonLdBreadcrumbs]) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(isCyberKarmaSite
+            ? [jsonLdApp, jsonLdOrg, jsonLdWebSite, jsonLdFAQ, jsonLdBreadcrumbs]
+            : {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                name: "Aditya Jain",
+                jobTitle: "Cybersecurity Engineer",
+                url: "https://adityasec32.systems/",
+                address: { "@type": "PostalAddress", addressLocality: "Noida", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
+              }) }}
         />
         <Script
           id="sw-cleanup"
