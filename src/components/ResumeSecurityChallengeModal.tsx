@@ -298,7 +298,7 @@ export default function ResumeSecurityChallengeModal({
   const progressPercent = Math.round(((currentIndex + (isUnlocked ? 1 : 0)) / questions.length) * 100);
 
   const modalContent = (
-    <div className="fixed inset-0 z-[999999] overflow-y-auto p-3 sm:p-4 md:p-6 flex justify-center items-center bg-black/90 backdrop-blur-xl font-sans animate-fade-in">
+    <div role="dialog" aria-modal="true" aria-label="Résumé quiz" className="fixed inset-0 z-[999999] overflow-y-auto p-3 sm:p-4 md:p-6 flex justify-center items-center bg-black/90 backdrop-blur-xl font-sans animate-fade-in">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -314,10 +314,10 @@ export default function ResumeSecurityChallengeModal({
             <div>
               <div className="text-[10px] sm:text-[11px] font-mono font-bold text-emerald-400 tracking-wider flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>SECOPS CLEARANCE GATEWAY // LEVEL 4</span>
+                <span>SECURITY QUIZ</span>
               </div>
               <h2 className="text-sm sm:text-base font-bold font-title text-white">
-                Aditya Jain &mdash; Classified Resume Decryption
+                Aditya Jain &mdash; Résumé download
               </h2>
             </div>
           </div>
@@ -325,7 +325,7 @@ export default function ResumeSecurityChallengeModal({
           <button
             onClick={onClose}
             className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition-all cursor-pointer"
-            aria-label="Close Gateway"
+            aria-label="Close résumé quiz"
           >
             <X className="w-5 h-5" />
           </button>

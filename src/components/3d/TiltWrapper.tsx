@@ -25,7 +25,7 @@ export default function TiltWrapper({
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768 || ('ontouchstart' in window));
+      setIsMobile(window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.innerWidth < 768 || ('ontouchstart' in window));
     };
     checkMobile();
     window.addEventListener('resize', checkMobile);

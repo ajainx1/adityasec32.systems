@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 
 const ThreeDArtBackground = dynamic(
@@ -7,5 +8,6 @@ const ThreeDArtBackground = dynamic(
 );
 
 export default function Background3D() {
+  if (usePathname() === "/") return null;
   return <ThreeDArtBackground />;
 }

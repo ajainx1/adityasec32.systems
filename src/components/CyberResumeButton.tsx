@@ -55,6 +55,7 @@ export default function CyberResumeButton({
   };
 
   const handleMouseEnter = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setIsHovered(true);
     if (!isDownloading) {
       startScramble(variant === "nav" ? "UNLOCK_CV.PDF" : "ADITYA_JAIN_CV.PDF");
@@ -62,6 +63,7 @@ export default function CyberResumeButton({
   };
 
   const handleMouseLeave = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setIsHovered(false);
     if (!isDownloading) {
       startScramble(defaultText);
@@ -147,7 +149,7 @@ export default function CyberResumeButton({
             onMouseLeave={handleMouseLeave}
             onClick={handleClick}
             className={`group relative overflow-hidden px-6 py-3.5 rounded-xl text-xs font-mono font-bold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-all flex items-center gap-2.5 shadow-xl shadow-emerald-500/25 hover:shadow-emerald-500/45 hover:-translate-y-0.5 min-h-[44px] border border-emerald-400/60 cursor-pointer active:scale-95 ${className}`}
-            title="Download Authenticated Resume (Level 4 Decryption Challenge)"
+            aria-label="Download résumé PDF through the security quiz" title="Open résumé quiz"
           >
             {/* Tactical Reticle Corners */}
             <span className="absolute top-1 left-1 w-2 h-2 border-t-2 border-l-2 border-slate-950/70 group-hover:scale-125 transition-transform" />

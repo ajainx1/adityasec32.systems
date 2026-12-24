@@ -58,7 +58,7 @@ import { ToastProvider } from "@/components/js/ToastContext";
 const COMMANDS: Record<string, string[]> = {
   help: [
     "Available commands:",
-    "  whoami      - Executive profile summary & verified impact (JSON)",
+    "  whoami      - Executive profile summary & reported outcomes (JSON)",
     "  skills      - 5 Core Competencies & technical toolchains",
     "  exp         - 4+ Years enterprise employment history & CNI SecOps",
     "  projects    - Key CNI defense systems, DevSecOps pipelines & production systems",
@@ -79,7 +79,7 @@ const COMMANDS: Record<string, string[]> = {
     '  "experience": "4+ Years in Vulnerability Management, Remediation Orchestration & Security Automation",',
     '  "current_role": "Security Administrator & Vulnerability Management Lead @ Ebix / NIC (MeitY Govt. of India)",',
     '  "posting": "Patna, India (On-site: NIC MeitY) | Employer HQ: Noida",',
-    '  "verified_impact": {',
+    '  "reported_impact": {',
     '    "endpoints_secured": "750+ Government Endpoints across 38 Districts",',
     '    "compliance_baselines": "120+ Policy-as-Code Checks (KACE UEM / CMDB-aligned)",',
     '    "audit_reduction": "60% Reduction in Manual Audit Cycles",',
@@ -162,7 +162,7 @@ const COMMANDS: Record<string, string[]> = {
   ],
   certs: [
     "aditya@secops:~$ list-certs",
-    "[Earned & Verified]",
+    "[Earned]",
     "• Fortinet Certified Associate (FCA) in Cybersecurity (Jan 2026)",
     "• EC-Council: In the Trenches - SOC",
     "[In Progress & Targeted Roadmap]",
@@ -340,11 +340,11 @@ const PROJECTS_DATA: ProjectCard[] = [
     category: "cni",
     categoryLabel: "CNI Infrastructure & Telemetry",
     orbitTag: "ORBIT: CNI-NOC-GRID",
-    impactHighlight: "Dedicated state surveillance host monitoring 38 district WAN links & SDC e-governance portals",
-    description: "Production monitoring engine deployed within sovereign NOC perimeter running high-concurrency Node.js / Uptime Kuma with an automated Python watchdog daemon. Enforces sub-second synthetic heartbeats, packet latency profiling, and zero external network leakage within the State Data Centre perimeter.",
+    impactHighlight: "Monitors 38 district WAN links and government portals",
+    description: "Uptime Kuma measures reachability and latency inside the State Data Centre. A separate Python watchdog checks the monitoring service.",
     tags: ["State NOC Perimeter", "Uptime Kuma", "Python Daemon", "Node.js", "State NOC", "CERT-In Hardened", "Zero Egress"],
     link: "/docs/Bihar_State_NOC_Uptime_Kuma_Executive_Dossier.pdf",
-    linkText: "View Watermarked Dossier (PDF)",
+    linkText: "Read project brief (PDF)",
     colorBorder: "border-sky-500/35 hover:border-sky-400",
     colorGlow: "hover:shadow-sky-500/25",
     colorBadge: "bg-sky-500/15 text-sky-300 border-sky-500/35",
@@ -520,7 +520,7 @@ const PROJECTS_DATA: ProjectCard[] = [
     id: "cyberkarma-jumpstreet-triad",
     title: "CyberKarma & JumpStreet Triad Ecosystem",
     category: "social",
-    categoryLabel: "Karma & Quant Triad",
+    categoryLabel: "Community and finance",
     orbitTag: "ORBIT: SOCIAL-ALGO",
     impactHighlight: "Free Rice animal welfare platform + Orca6 algorithmic trading platform",
     description: "Gamified educational trivia platform converting cybersecurity quizzes into real stray animal meals in Patna + statistical arbitrage quantitative trading architecture (Orca6).",
@@ -691,11 +691,24 @@ export default function Home() {
   const [projectFilter, setProjectFilter] = useState<"all" | "cni" | "offensive" | "sandbox" | "social">("all");
   const [activeSkillPillar, setActiveSkillPillar] = useState<string>("vuln_mgmt");
 
+  useEffect(() => {
+    function dismiss(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMobileMenuOpen(false);
+      setSelectedProjectModal(null);
+      setSelectedWriteUp(null);
+      setCaseStudyModal(false);
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, []);
+
   const terminalEndRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll terminal
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const panel = terminalEndRef.current?.parentElement;
+    if (panel) panel.scrollTop = panel.scrollHeight;
   }, [terminalHistory]);
 
   const handleCommandSubmit = (e: React.FormEvent) => {
@@ -786,353 +799,63 @@ export default function Home() {
     setContactSent(true);
   };
 
+  const [query, setQuery] = useState("");
   const filteredProjects = useMemo(() => {
-    if (projectFilter === "all") return PROJECTS_DATA;
-    return PROJECTS_DATA.filter((p) => p.category === projectFilter);
-  }, [projectFilter]);
+    const words = query.toLowerCase().trim().split(/\s+/);
+    return PROJECTS_DATA.filter(project => {
+      if (projectFilter !== "all" && project.category !== projectFilter) return false;
+      const text = [project.title, project.description, project.impactHighlight,
+        project.categoryLabel, ...project.tags].join(" ").toLowerCase();
+      return words.every(word => text.includes(word));
+    });
+  }, [query, projectFilter]);
 
+  const sections = ["Skills", "Projects", "Experience", "Labs", "Writeups", "About"];
   return (
-    <div className="min-h-screen relative flex flex-col font-sans bg-[#020617] text-[#E8EAE6] selection:bg-[#FF4B32]/30 selection:text-emerald-300 bg-cyber-grid">
-      
-      {/* Dynamic Background Mesh Gradients */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute inset-0 bg-[#020617]/85 backdrop-blur-[1px]" />
-        <div className="absolute top-[-10%] left-[-10%] w-[55vw] h-[55vw] rounded-full blur-[140px] opacity-20 bg-emerald-700 pointer-events-none" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[55vw] h-[55vw] rounded-full blur-[150px] opacity-15 bg-cyan-700 pointer-events-none" />
-        <div className="absolute top-[40%] right-[10%] w-[40vw] h-[40vw] rounded-full blur-[160px] opacity-10 bg-indigo-700 pointer-events-none" />
-      </div>
-
-      {/* CISO / Recruiter Sanitization Trust Banner */}
-      <div className="w-full bg-slate-950/95 border-b border-emerald-500/25 py-2.5 px-4 text-center text-[11px] font-mono font-semibold text-emerald-300 backdrop-blur-2xl relative z-50 shadow-sm">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2.5 flex-wrap">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B32] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4B32]"></span>
-          </span>
-          <Shield className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
-          <span className="tracking-wide">CLASSIFIED CNI CASE STUDIES SANITIZED FOR RECRUITER &amp; PEER REVIEW &bull; ZERO LIVE STATE INFRASTRUCTURE EXPOSED &bull; ARCHITECTURAL TELEMETRY BLUEPRINT INCLUDED</span>
-        </div>
-      </div>
-
-      {/* Sticky Navigation Header with Editorial Tech Styling */}
-      <header className="sticky top-0 z-40 w-full border-b border-[#929DA7]/15 bg-[#0D0F12]/90 backdrop-blur-2xl shadow-lg shadow-black/30 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 font-title font-bold text-lg tracking-tight hover:opacity-95 transition-all">
-            <div className="w-8 h-8 rounded-xl overflow-hidden shadow-md shadow-[#FF4B32]/20 border border-[#FF4B32]/35 flex items-center justify-center bg-[#17191C]">
-              <img src="/favicon.svg" alt="AdityaSec Logo" className="w-full h-full object-cover" />
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="text-white text-base sm:text-lg font-black tracking-tight">Aditya<span className="text-[#FF4B32]">Sec</span></span>
-              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#FF4B32]/15 text-[#FF4B32] border border-[#FF4B32]/30">SYSTEMS</span>
-            </div>
-          </Link>
-          
-          {/* Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-xs font-mono font-bold uppercase tracking-wider text-[#929DA7]">
-            <a href="#home" className="hover:text-white transition-colors">Home</a>
-            <a href="#skills" className="hover:text-white transition-colors">Skills &bull; Systems</a>
-            <a 
-              href="#projects" 
-              className="relative group px-3.5 py-1.5 rounded-full bg-[#17191C] border border-[#FF4B32]/35 text-white hover:border-[#FF4B32] transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(255,75,50,0.2)]"
-              title="Explore Planetary Defense Grid & Case Studies"
-            >
-              <Globe className="w-3.5 h-3.5 text-[#FF4B32] group-hover:rotate-180 transition-transform duration-700" />
-              <span className="tracking-widest">Projects</span>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B32] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4B32]" />
-              </span>
-            </a>
-            <a href="#experience" className="hover:text-white transition-colors">Experience</a>
-            <a href="#labs" className="hover:text-white transition-colors">Labs &bull; Edu</a>
-            <a href="#writeups" className="hover:text-white transition-colors">Write-Ups</a>
-            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
-            
-            <Link
-              href="/charity-quiz"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4B32]/10 border border-[#FF4B32]/25 text-[#FF4B32] hover:bg-[#FF4B32]/20 transition-all text-xs font-mono font-bold"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF4B32] animate-pulse" />
-              <span>🐾 CyberKarma (Quiz)</span>
-            </Link>
+    <div className="journal">
+      <header className="mast">
+        <div className="measure">
+          <a href="#home" className="brand" onClick={() => setMobileMenuOpen(false)}>
+            <Shield size={24} aria-hidden />AdityaSec
+          </a>
+          <nav aria-label="Portfolio" id="sections" data-open={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(false)}>
+            {sections.map(label => <a key={label} href={"#" + label.toLowerCase()}>
+              {label === "Writeups" ? "Writing" : label}
+            </a>)}
+            <Link href="/charity-quiz">CyberKarma ↗</Link>
           </nav>
-
-          {/* Right Header: Theme Toggle + Pill CTA */}
-          <div className="flex items-center gap-2.5">
-            {/* Theme Toggle Button (Light Titanium / Dark Midnight Charcoal) */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="p-2 rounded-full bg-[#17191C] border border-[#929DA7]/20 text-[#929DA7] hover:text-[#FF4B32] hover:border-[#FF4B32]/40 transition-all cursor-pointer shadow-sm"
-              title={theme === 'dark' ? "Switch to Light Titanium Theme" : "Switch to Midnight Charcoal Theme"}
-              aria-label="Toggle Theme"
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#FF4B32]" /> : <Moon className="w-4 h-4 text-[#17191C]" />}
+          <div className="controls">
+            <button onClick={toggleTheme} aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"}>
+              {theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}
             </button>
-
-            {/* Solid Pill Button (Get Started ->) */}
-            <a
-              href="#projects"
-              className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono font-bold bg-[#FF4B32] hover:bg-[#ff634d] text-white shadow-lg shadow-[#FF4B32]/25 transition-all hover:scale-105"
-            >
-              <span>Explore Systems</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-
-            <CyberResumeButton variant="nav" />
-
-            {/* Mobile Hamburger Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl bg-[#17191C] border border-[#929DA7]/20 text-white min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact <ArrowUpRight size={16}/></a>
+            <button className="menu" aria-expanded={mobileMenuOpen} aria-controls="sections"
+              aria-label="Navigation" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              {mobileMenuOpen ? <X/> : <Menu/>}
             </button>
           </div>
         </div>
-
-        {/* Mobile Nav Dropdown */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-b border-slate-800 bg-slate-950/95 px-6 py-4 space-y-3 text-xs font-mono font-bold uppercase tracking-wider text-slate-300 backdrop-blur-xl">
-            <a href="#home" onClick={() => setMobileMenuOpen(false)} className="block py-2 hover:text-emerald-400">Home</a>
-            <a href="#skills" onClick={() => setMobileMenuOpen(false)} className="block py-2 hover:text-emerald-400">Skills &bull; Systems</a>
-            <a href="#projects" onClick={() => setMobileMenuOpen(false)} className="block py-2 hover:text-emerald-400">Projects &bull; Orbit</a>
-            <a href="#experience" onClick={() => setMobileMenuOpen(false)} className="block py-2 hover:text-emerald-400">Experience</a>
-            <a href="#labs" onClick={() => setMobileMenuOpen(false)} className="block py-2 hover:text-emerald-400">Labs &bull; Coursework</a>
-            <a href="#writeups" onClick={() => setMobileMenuOpen(false)} className="block py-2 hover:text-emerald-400">Write-Ups</a>
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 hover:text-emerald-400">Contact</a>
-            <Link href="/charity-quiz" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-rose-400 font-bold">🐾 CyberKarma Exam Quiz</Link>
-          </div>
-        )}
       </header>
-
-      {/* Main Container */}
-      <main id="main-content" className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-24 sm:space-y-32 relative z-10">
-        
-        {/* TIER 1: HERO SECTION & RECRUITER MOBILITY */}
-        {/* TIER 1: EDITORIAL TECH HERO SECTION (COOL STEEL GREY • MIDNIGHT CHARCOAL • VIBRANT CORAL ORANGE) */}
-        <section id="home" className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center min-h-[calc(100vh-14rem)]">
-          <div className="lg:col-span-7 space-y-7">
-            
-            {/* Top Security Status Micro-Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#FF4B32]/35 bg-[#FF4B32]/10 backdrop-blur-xl text-xs font-mono font-bold text-[#FF4B32] shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B32] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4B32]"></span>
-              </span>
-              <span>CRITICAL NATIONAL INFRASTRUCTURE &bull; DEVSECOPS &amp; CNI SECOPS LEAD</span>
-            </div>
-
-            {/* High-Impact 3-Line Display Headline (Matching Reference Visual) */}
-            <div className="space-y-4">
-              <span className="text-[11px] font-mono font-bold tracking-[0.28em] text-[#929DA7] uppercase block">
-                BRINGING AUTONOMY &amp; RESILIENCE TO SOVEREIGN NETWORKS
-              </span>
-              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black font-title tracking-tight leading-[0.92] uppercase text-white [data-theme=light]:text-[#17191C]">
-                <span className="block">DEFEND</span>
-                <span className="block">BEYOND</span>
-                <span className="block text-[#FF4B32] drop-shadow-[0_0_35px_rgba(255,75,50,0.35)]">PERIMETERS</span>
-              </h1>
-              
-              <h2 className="text-lg sm:text-xl font-bold text-[#929DA7] font-title leading-snug">
-                Aditya Jain &mdash; Cybersecurity Engineer | Vulnerability Remediation &amp; SIEM/IDS | NextGen Firewalls &bull; Threat Hunting &bull; Pen Testing
-              </h2>
-
-              {/* Core Competencies Badges */}
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {[
-                  "MH",
-                  "SIEM",
-                  "IDS/IPS",
-                  "NextGen Firewalls",
-                  "Vulnerability Remediation",
-                  "OS - Windows/Linux/AD",
-                  "GTH",
-                  "Penetration Testing",
-                  "TCP/IP"
-                ].map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[#17191C] border border-[#FF4B32]/35 text-slate-200 shadow-sm hover:border-[#FF4B32] transition-colors"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-
-              {/* Verified Value Proposition */}
-              <p className="text-sm sm:text-base text-[#929DA7] leading-relaxed max-w-2xl pt-1">
-                Results-driven Cybersecurity Engineer with <strong>4+ years in Vulnerability Management, remediation orchestration, and security automation for Critical National Infrastructure (CNI)</strong>. Proven record in vulnerability discovery, validation (PoC), and de-duplication; risk-based prioritization (CVSS + threat intelligence + asset criticality); and automating <strong>120+ compliance baselines as policy-as-code across 750+ endpoints, cutting audit effort by 60%</strong>.
-              </p>
-            </div>
-
-            {/* Dual Pill CTA Buttons (Styled after reference image) */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              {/* 1. Primary Solid Coral Pill */}
-              <a 
-                href="#projects"
-                className="px-6 py-3.5 rounded-full text-xs font-mono font-bold bg-[#FF4B32] text-white hover:bg-[#ff634d] transition-all flex items-center gap-2 shadow-xl shadow-[#FF4B32]/30 hover:scale-105 active:scale-95 cursor-pointer min-h-[44px]"
-              >
-                <span>Explore Systems</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
-              {/* 2. Secondary Pill with Play / Case Studies Icon */}
-              <a 
-                href="#projects"
-                className="px-5 py-3.5 rounded-full text-xs font-mono font-bold bg-[#17191C] text-white border border-[#929DA7]/30 hover:border-[#FF4B32] hover:text-[#FF4B32] transition-all flex items-center gap-2.5 shadow-md hover:scale-105 active:scale-95 cursor-pointer min-h-[44px]"
-              >
-                <span className="w-6 h-6 rounded-full bg-[#FF4B32]/15 flex items-center justify-center text-[#FF4B32]">
-                  <Play className="w-3 h-3 fill-current ml-0.5" />
-                </span>
-                <span>View Case Studies</span>
-              </a>
-
-              {/* 3. Download Resume */}
+      <main className="measure" id="main-content">
+        <section id="home">
+          <div className="intro">
+            <div className="location"><MapPin size={15}/> Patna, India</div>
+            <h1>Aditya Jain<span>.</span></h1>
+            <p className="role">Cybersecurity engineer</p>
+            <p className="lead">I help public-sector teams find vulnerabilities, prioritize fixes and verify that patches work. At Ebix Technologies, I support the National Informatics Centre across 38 districts in Bihar.</p>
+            <div className="actions">
+              <a href="#projects">View projects <ArrowRight size={17}/></a>
               <CyberResumeButton variant="hero" showChecksum={false} />
-
-              {/* 4. Direct Quick Copy Email */}
-              <button
-                type="button"
-                onClick={copyEmailAddress}
-                className="px-5 py-3.5 rounded-full text-xs font-mono font-bold bg-[#17191C]/70 border border-[#929DA7]/20 text-[#929DA7] hover:text-[#FF4B32] hover:border-[#FF4B32]/40 transition-all flex items-center gap-2 min-h-[44px] cursor-pointer"
-                title="Click to copy contact email"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-4 h-4 text-[#FF4B32]" />
-                    <span className="text-[#FF4B32]">Copied Email!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-[#929DA7]" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
             </div>
-
-            {/* Recruiter Mobility & Fast Facts Strip */}
-            <div className="p-4 rounded-2xl bg-[#17191C]/90 border border-[#929DA7]/20 backdrop-blur-xl space-y-2.5 text-xs font-mono">
-              <div className="flex items-center justify-between border-b border-[#929DA7]/15 pb-2">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[#FF4B32] flex items-center gap-1.5">
-                  <UserCheck className="w-3.5 h-3.5 text-[#FF4B32]" />
-                  <span>Recruiter Fast-Facts &amp; Mobility</span>
-                </span>
-                <span className="text-[10px] text-[#929DA7] font-bold">Availability: 60 Days (Negotiable)</span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[#929DA7] text-[11px]">
-                <div className="flex items-start gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF4B32] flex-shrink-0 mt-0.5" />
-                  <span className="text-white/90"><strong>Posting:</strong> On-site NIC (MeitY), Patna | Employer HQ: Noida</span>
-                </div>
-                <div className="flex items-start gap-1.5">
-                  <Globe className="w-3.5 h-3.5 text-[#FF4B32] flex-shrink-0 mt-0.5" />
-                  <span className="text-white/90"><strong>Relocation:</strong> Delhi NCR, Blr, Hyd, Pune, Mum, Jaipur</span>
-                </div>
-                <div className="flex items-start gap-1.5">
-                  <Plane className="w-3.5 h-3.5 text-[#FF4B32] flex-shrink-0 mt-0.5" />
-                  <span className="text-white/90"><strong>Global Markets:</strong> UAE, Singapore, UK, Germany (EU Blue Card), EU, US</span>
-                </div>
-                <div className="flex items-start gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#FF4B32] flex-shrink-0 mt-0.5" />
-                  <span className="text-white/90"><strong>Languages:</strong> English (Professional), Hindi (Native)</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Verified Operational Metrics Strip */}
-            <div className="pt-2 border-t border-[#929DA7]/15">
-              <div className="text-[11px] font-mono uppercase tracking-widest text-[#929DA7] font-bold mb-3 flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#FF4B32]" />
-                <span>Verified Impact &amp; Operational Metrics</span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                {[
-                  { label: "Endpoints Secured", value: "750+" },
-                  { label: "Audit Effort Reduced", value: "60%" },
-                  { label: "True Positives Boost", value: "+35%" },
-                  { label: "District Core Nodes", value: "38" },
-                  { label: "FMS Teams Trained", value: "60+" }
-                ].map((stat, i) => (
-                  <div key={i} className="p-3.5 bg-[#17191C]/80 border border-[#929DA7]/15 rounded-2xl backdrop-blur-xl flex flex-col items-center justify-center text-center hover:border-[#FF4B32]/40 transition-all shadow-md">
-                    <div className="text-xl sm:text-2xl font-black font-mono text-[#FF4B32]">{stat.value}</div>
-                    <div className="text-[9px] font-bold text-[#929DA7] uppercase tracking-wider mt-1 leading-tight">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
+            <button className="copy" onClick={copyEmailAddress}>
+              {copiedEmail ? <Check size={15}/> : <Copy size={15}/>}
+              <span aria-live="polite">{copiedEmail ? "Email copied" : "Copy email"}</span>
+            </button>
           </div>
-
-          {/* Right Column: Cybernetic Artwork & Interactive Terminal Toggle */}
-          <div className="lg:col-span-5 space-y-4">
-            
-            {/* View Switcher Tabs (Avatar vs Terminal) */}
-            <div className="flex items-center justify-between p-1.5 rounded-full bg-[#17191C] border border-[#929DA7]/20 shadow-md">
-              <button
-                type="button"
-                onClick={() => setHeroView('avatar')}
-                className={`flex-1 py-1.5 px-3 rounded-full text-xs font-mono font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  heroView === 'avatar' 
-                    ? 'bg-[#FF4B32] text-white shadow-md' 
-                    : 'text-[#929DA7] hover:text-white'
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Cybernetic Visual</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setHeroView('terminal')}
-                className={`flex-1 py-1.5 px-3 rounded-full text-xs font-mono font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                  heroView === 'terminal' 
-                    ? 'bg-[#FF4B32] text-white shadow-md' 
-                    : 'text-[#929DA7] hover:text-white'
-                }`}
-              >
-                <TermIcon className="w-3.5 h-3.5" />
-                <span>Bash 5.2 Terminal</span>
-              </button>
-            </div>
-
-            {heroView === 'avatar' ? (
-              /* Cybernetic Visual Card (Inspired by Reference Video) */
-              <div className="relative group rounded-3xl overflow-hidden border border-[#FF4B32]/30 bg-[#17191C] shadow-2xl shadow-black/60">
-                <div className="relative aspect-[4/5] sm:aspect-square lg:aspect-[4/5] w-full overflow-hidden">
-                  <img
-                    src="/cyber_coral_hero.png"
-                    alt="Cybernetic CNI Defense Avatar"
-                    className="w-full h-full object-cover object-center filter contrast-105 group-hover:scale-105 transition-transform duration-700"
-                  />
-                  {/* Atmospheric Coral Lighting Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F12] via-[#0D0F12]/20 to-transparent" />
-                  
-                  {/* Floating Telemetry Pill: Top Left */}
-                  <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#17191C]/80 border border-[#FF4B32]/40 backdrop-blur-md text-[10px] font-mono font-bold text-white shadow-lg">
-                    <span className="w-2 h-2 rounded-full bg-[#FF4B32] animate-pulse" />
-                    <span>STATE NOC TELEMETRY // ACTIVE</span>
-                  </div>
-
-                  {/* Floating Telemetry Pill: Bottom Right */}
-                  <div className="absolute bottom-4 right-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#17191C]/90 border border-[#929DA7]/30 backdrop-blur-md text-[10px] font-mono font-bold text-[#929DA7] shadow-lg">
-                    <span>ZERO CLOUD EGRESS &bull; CERT-IN HARDENED</span>
-                  </div>
-                </div>
-
-                {/* Bottom Quick-Action Bar */}
-                <div className="p-4 bg-[#17191C] border-t border-[#929DA7]/20 flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#929DA7]">System: Autonomous CNI Shield</span>
-                  <button
-                    onClick={() => setHeroView('terminal')}
-                    className="text-[#FF4B32] hover:underline font-bold flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>Launch Terminal</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </button>
-                </div>
-              </div>
+          <div className="art">
+            {heroView === "avatar" ? (
+              <div className="portrait" aria-hidden="true"/>
             ) : (
               /* Interactive Bash Terminal Simulator */
               <TiltWrapper tiltDeg={3}>
@@ -1191,29 +914,39 @@ export default function Home() {
                       onChange={(e) => setTerminalInput(e.target.value)}
                       onKeyDown={handleKeyDownTerminal}
                       placeholder="type 'skills', 'labs', 'whoami' or [Tab]..."
-                      className="flex-1 bg-transparent border-none outline-none text-[#FF4B32] placeholder:text-[#929DA7]/50 text-xs font-mono"
+                      aria-label="Terminal command" className="min-w-0 flex-1 bg-transparent border-none outline-none text-[#FF4B32] placeholder:text-[#929DA7]/50 text-xs font-mono"
                     />
                   </form>
                 </div>
               </TiltWrapper>
             )}
 
+            <button className="switch" onClick={() => setHeroView(heroView === "avatar" ? "terminal" : "avatar")}>
+              <TermIcon size={16}/>{heroView === "avatar" ? "Open interactive terminal" : "Return to illustration"}
+            </button>
           </div>
         </section>
-
+        <dl className="scope">
+          {[
+            ["4+", "Years in security operations"],
+            ["750+", "Government endpoints"],
+            ["38", "Districts covered"],
+            ["120+", "Automated policy checks"]
+          ].map(([value,label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
                 <section id="skills" className="space-y-8 pt-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
                 <Cpu className="w-3.5 h-3.5" />
-                <span>01 // Core Competencies &amp; Toolchains</span>
+                <span>01 / Practice</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold font-title text-white">
-                Technical Skills &amp; Defense Toolchains
+                Technical skills
               </h2>
             </div>
             <p className="text-xs font-mono text-slate-400 max-w-sm">
-              Hands-on mastery across Palo Alto/Fortinet NGFW, Active Directory red teaming, enterprise EDR/SIEM, compliance orchestration, and agentic AI OPSEC.
+              Select a field to see the tools I use and the problems I work on.
             </p>
           </div>
 
@@ -1225,6 +958,7 @@ export default function Home() {
               return (
                 <button
                   key={pillar.id}
+                  aria-pressed={isActive}
                   type="button"
                   onClick={() => setActiveSkillPillar(pillar.id)}
                   className={`px-4 py-2.5 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-2 cursor-pointer ${
@@ -1282,40 +1016,18 @@ export default function Home() {
                 {/* SECTION: KEY SECURITY PROJECTS & PLANETARY DEFENSE GRID */}
         <section id="projects" className="space-y-12 pt-8">
           
-          {/* Top Command Center Header */}
-          <div className="p-7 sm:p-10 rounded-[32px] bg-[#17191C] border border-[#FF4B32]/30 backdrop-blur-2xl shadow-2xl relative overflow-hidden space-y-8">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FF4B32]/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#FF4B32]/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none" />
 
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
-              <div className="space-y-3 max-w-3xl">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF4B32]/15 border border-[#FF4B32]/35 text-xs font-mono font-bold text-[#FF4B32]">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4B32] opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4B32]"></span>
-                    </span>
-                    <span>ACTIVE SURVEILLANCE MATRIX // STATE NOC TELEMETRY</span>
-                  </div>
-                  <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#17191C] text-[#929DA7] border border-[#929DA7]/30">
-                    ● 38 DISTRICT HUBS ONLINE
-                  </span>
-                </div>
-
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-title text-white tracking-tight leading-tight">
-                  Critical Infrastructure &amp; Telemetry Engines
-                </h2>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Enterprise-grade state surveillance backbones, sub-second synthetic diagnostic suites, autonomous watchdog daemons, and CERT-In compliance engines engineered for sovereign defense and zero external data egress.
-                </p>
-              </div>
-
+          <div className="space-y-8">
+            <div>
+              <div className="location">02 / Selected work</div>
+              <h2>Security projects</h2>
+              <p className="lead">These case studies omit sensitive infrastructure details. The results reflect my experience on these projects.</p>
+            </div>
               {/* 4 Macroscopic Telemetry Pillars */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 min-w-[280px]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3">
                 <div className="p-4 rounded-2xl bg-[#0D0F12] border border-[#FF4B32]/25 text-center shadow-lg shadow-emerald-950/40 relative overflow-hidden">
                   <div className="text-2xl font-mono font-black text-[#FF4B32]">38 / 38</div>
-                  <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider mt-1">District Hubs (100% SLA)</div>
+                  <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider mt-1">District hubs</div>
                   <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-[#FF4B32]/10 rounded-full blur-md" />
                 </div>
                 <div className="p-4 rounded-2xl bg-[#0D0F12] border border-[#929DA7]/25 text-center shadow-lg shadow-sky-950/40 relative overflow-hidden">
@@ -1334,27 +1046,25 @@ export default function Home() {
                   <div className="absolute -bottom-4 -right-4 w-12 h-12 bg-indigo-500/10 rounded-full blur-md" />
                 </div>
               </div>
-            </div>
-
             {/* FLAGSHIP COMMAND SHOWCASE: STATE NOC TELEMETRY */}
             <div className="p-6 sm:p-8 rounded-[24px] bg-[#0D0F12] border border-[#FF4B32]/40 shadow-2xl relative overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
                 <div className="lg:col-span-7 space-y-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="px-3 py-1 rounded-md text-[11px] font-mono font-bold bg-[#FF4B32]/15 text-[#FF4B32] border border-[#FF4B32]/35">
-                      ★ FLAGSHIP ARCHITECTURAL DEPLOYMENT
+                      Case study
                     </span>
                     <span className="px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-[#FF4B32]/10 text-emerald-300 border border-emerald-500/25">
-                      CNI-NOC-KERNEL // SECURE
+                      Network monitoring
                     </span>
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl font-black font-title text-white">
-                    Bihar State NOC — Uptime Kuma Telemetry Engine
+                    Monitoring Bihar’s district networks with Uptime Kuma
                   </h3>
 
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    Surveillance telemetry engine deployed within the sovereign State Data Centre boundary running an event-driven Node.js service kernel. Continuously executes sub-second synthetic heartbeats across 38 district collectorate routers and mission-critical State Data Centre (SDC) e-governance backbones (<em>Mission-Critical SDC Portals</em>). Features an autonomous 2-minute recurring Python failover watchdog (<code className="text-sky-300 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">portal_monitor_daemon.py</code>) and zero cloud data egress.
+                    At the Bihar State Data Centre, I used Uptime Kuma to check 38 district routers and government portals. The Node.js service sends probes at sub-second intervals and records response times. A Python watchdog checks the service every two minutes. Monitoring data stays inside the data centre.
                   </p>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
@@ -1384,7 +1094,7 @@ export default function Home() {
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-mono font-bold text-xs shadow-lg shadow-sky-500/25 transition-all cursor-pointer"
                     >
                       <Download className="w-4 h-4" />
-                      <span>Download Watermarked Dossier (PDF)</span>
+                      <span>Project brief (PDF)</span>
                     </a>
                     <a
                       href="/docs/Bihar_NOC_NodeJS_Kernel_Architecture.pdf"
@@ -1393,7 +1103,7 @@ export default function Home() {
                       className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-sky-500/30 text-sky-300 font-mono text-xs transition-colors"
                     >
                       <FileText className="w-3.5 h-3.5 text-sky-400" />
-                      <span>Node.js Kernel Blueprint</span>
+                      <span>Node.js architecture</span>
                     </a>
                     <a
                       href="/docs/Bihar_State_NOC_Ping_Timing_and_Architecture.pdf"
@@ -1402,56 +1112,48 @@ export default function Home() {
                       className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 border border-sky-500/30 text-sky-300 font-mono text-xs transition-colors"
                     >
                       <FileCheck className="w-3.5 h-3.5 text-sky-400" />
-                      <span>Latency Timing Matrix</span>
+                      <span>Latency measurements</span>
                     </a>
                   </div>
                 </div>
 
-                {/* Right Column: Visual Preview Card */}
-                <div className="lg:col-span-5">
-                  <div className="relative group rounded-2xl overflow-hidden border border-sky-500/30 bg-slate-950/80 shadow-2xl">
-                    <div className="h-48 sm:h-56 overflow-hidden relative">
-                      <img 
-                        src="/docs/Bihar_State_NOC_Uptime_Kuma_Executive_Dossier_preview.png"
-                        alt="State NOC Telemetry Technical Dossier Preview"
-                        className="w-full h-auto object-cover object-top filter contrast-105 group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-                      <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md text-[9px] font-mono font-black bg-amber-500/90 text-slate-950 uppercase tracking-wider shadow-lg">
-                        CONFIDENTIAL // SANITIZED
-                      </div>
-                    </div>
-                    <div className="p-4 space-y-2 bg-slate-950/90 border-t border-slate-800">
-                      <div className="flex items-center justify-between text-xs font-mono">
-                        <span className="text-sky-300 font-bold">Dossier ID: CNI-NOC-TELEMETRY</span>
-                        <span className="text-slate-400">Architect: Aditya Jain</span>
-                      </div>
-                      <div className="text-[11px] font-mono text-slate-400">
-                        Official 2-Page Executive Technical Dossier with watermark stamp &amp; failover talking points.
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <figure className="lg:col-span-5 self-center">
+                  <video controls playsInline muted preload="none" poster="/monitor.jpg"
+                    aria-label="How district monitoring works" aria-describedby="demo-caption"
+                    className="w-full rounded-xl aspect-video" src="/monitor.mp4">
+                    <a href="/monitor.mp4">Download the monitoring animation</a>
+                  </video>
+                  <figcaption id="demo-caption" className="text-sm text-slate-300 mt-3">
+                    12 seconds · Silent illustration of link checks, response timing and the watchdog cycle.
+                  </figcaption>
+                  <a className="inline-block mt-4 underline" href="/docs/Bihar_State_NOC_Uptime_Kuma_Executive_Dossier_preview.png">Preview the project brief</a>
+                </figure>
               </div>
             </div>
 
-            {/* Filter Category Pills */}
+            <div className="finder">
+              <label htmlFor="search">Explore projects</label>
+              <input id="search" type="search" value={query} onChange={event => setQuery(event.target.value)}
+                placeholder="Search by project, tool or topic"/>
+              <button onClick={() => { setQuery(""); setProjectFilter("all"); }}>Reset</button>
+            </div>
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80 relative z-10">
               <span className="text-[11px] font-mono font-bold text-slate-400 flex items-center gap-1.5 mr-2">
                 <Filter className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Filter Grid:</span>
+                <span>Category</span>
               </span>
-              {[
-                { id: "all", label: `All Systems (${PROJECTS_DATA.length})` },
+              {([
+                { id: "all", label: `All projects (${PROJECTS_DATA.length})` },
                 { id: "cni", label: "CNI & Infrastructure" },
                 { id: "offensive", label: "DevSecOps & CI/CD" },
                 { id: "sandbox", label: "Live Sandboxes" },
-                { id: "social", label: "Karma & Quant Triad" }
-              ].map((tab) => (
+                { id: "social", label: "Community and finance" }
+              ] as const).map((tab) => (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setProjectFilter(tab.id as any)}
+                  onClick={() => setProjectFilter(tab.id)}
+                  aria-pressed={projectFilter === tab.id}
                   className={`px-4 py-2 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
                     projectFilter === tab.id
                       ? "bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 shadow-md shadow-emerald-500/30 scale-105"
@@ -1464,7 +1166,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Planetary Defense Grid Cards */}
+          <p role="status">{filteredProjects.length === 0 ? "No matches. Try another term or reset the filters." :
+            filteredProjects.length + (filteredProjects.length === 1 ? " project" : " projects")}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project) => (
               <TiltWrapper key={project.id} tiltDeg={3}>
@@ -1474,7 +1177,7 @@ export default function Home() {
                       <span className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold border ${project.colorBadge}`}>
                         {project.categoryLabel}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-400 font-bold">{project.orbitTag}</span>
+
                     </div>
 
                     <h3 className={`text-xl font-bold font-title text-white ${project.colorText} transition-colors leading-snug`}>
@@ -1536,10 +1239,10 @@ export default function Home() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
               <Briefcase className="w-3.5 h-3.5" />
-              <span>04 // Professional Work History (4+ Years CNI)</span>
+              <span>03 / Career</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-title text-white">
-              Enterprise SecOps Experience (4+ Years)
+              Work experience
             </h2>
           </div>
 
@@ -1552,12 +1255,12 @@ export default function Home() {
                 location: "Patna, Bihar, India",
                 tags: ["750+ Endpoints", "Palo Alto", "Check Point", "SentinelOne", "Deep Security", "Wazuh", "KACE UEM"],
                 bullets: [
-                  "NGFW & Network Hardening: Architect and enforce default-deny policies across Palo Alto and Check Point NGFW clusters; audit public IP exposure and secure Linux rack servers across the Bihar State Data Centre (SDC).",
-                  "Enterprise EDR/SIEM Deployment: Manage SentinelOne, Trend Micro Deep Security, and Wazuh/Splunk deployments across 750+ regional government endpoints; tune correlation rules against emerging attack vectors, reducing false-positive fatigue by 30%.",
-                  "Incident Response & Compliance: Serve as primary CERT-In incident responder; automate compliance reporting (120+ CDAC/CERT-In checks via KACE UEM), cutting manual audit effort by 60%.",
-                  "VAPT & AD Security: Lead coordination with NIC-CERT to remediate critical web vulnerabilities (authoring PoC exploits) and conduct Active Directory attack-path analysis to secure district-level nodes.",
-                  "Unified NOC Monitoring Suite: Engineered an in-house observability platform delivering video-conferencing (VC) health monitoring, WAN speed/latency probing, and automated portal availability checks across 38 districts; reduced outage detection time and produced SLA evidence for FMS teams.",
-                  "Security Training: Deliver specialized training on NGFW, EDR, and CERT-In compliance to 60+ district-level Facility Management System (FMS) teams."
+                  "Configure default-deny policies on Palo Alto and Check Point firewalls. Review public IP exposure and harden Linux servers at the Bihar State Data Centre.",
+                  "Manage SentinelOne, Trend Micro Deep Security, Wazuh and Splunk across 750+ government endpoints. Tuning alert rules reduced false positives by 30%.",
+                  "Lead the response to CERT-In incidents. Automating more than 120 CDAC and CERT-In checks in KACE UEM reduced manual audit effort by 60%.",
+                  "Coordinate web vulnerability remediation with NIC-CERT, develop proofs of concept and review Active Directory attack paths across district networks.",
+                  "Built a monitoring system for video conferencing, WAN performance and portal availability in 38 districts. It helped teams detect outages sooner and document service levels.",
+                  "Train 60+ district FMS teams on firewall policies, endpoint detection and CERT-In compliance."
                 ]
               },
               {
@@ -1567,8 +1270,8 @@ export default function Home() {
                 location: "Remote",
                 tags: ["Active Directory", "Hack The Box", "VulnLab", "Kerberoasting", "DCSync", "PrivEsc"],
                 bullets: [
-                  "Executed advanced Active Directory exploitation labs (Hack The Box, VulnLab multi-forest environments), mastering Kerberoasting, DCSync, and Domain Controller compromise techniques.",
-                  "Pursued MBA (Cybersecurity) coursework and aligned certification trajectories (eJPT, CEH) to bridge defensive architecture with offensive red-team methodologies."
+                  "Practised Kerberoasting, DCSync and domain controller compromise in Hack The Box and VulnLab multi-forest labs.",
+                  "Studied cybersecurity in my MBA coursework and planned further study for eJPT and CEH."
                 ]
               },
               {
@@ -1578,9 +1281,9 @@ export default function Home() {
                 location: "Kota, Rajasthan, India",
                 tags: ["24x7 CNI SOC", "Blu Sapphire SIEM", "Splunk", "+35% Detection Boost", "Malware TTPs"],
                 bullets: [
-                  "CNI SOC Operations: Operated as SME for threat hunting in a 24/7 Critical National Infrastructure SOC, monitoring enterprise telemetry via Blu Sapphire SIEM and Splunk.",
-                  "Detection Engineering: Engineered and tuned SIEM correlation rules and EDR policies, achieving a 35% improvement in true-positive detection rates.",
-                  "Malware Analysis: Performed behavioral malware analysis and sandbox payload reproduction to reverse-engineer TTPs and update detection signatures."
+                  "Investigated threats using Blu Sapphire SIEM and Splunk in a 24-hour security operations centre.",
+                  "Tuned SIEM correlation rules and endpoint detection policies, improving the true-positive rate by 35%.",
+                  "Reproduced malware behaviour in a sandbox and updated detection signatures based on the techniques observed."
                 ]
               },
               {
@@ -1639,10 +1342,10 @@ export default function Home() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
               <Compass className="w-3.5 h-3.5" />
-              <span>05 // Credentials, Labs &amp; Academic Coursework</span>
+              <span>04 / Training</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-title text-white">
-              Hands-On Security Labs &amp; Academic Coursework
+              Labs and coursework
             </h2>
           </div>
 
@@ -1708,17 +1411,17 @@ export default function Home() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
               <Award className="w-3.5 h-3.5" />
-              <span>05.1 // Verified Certifications Roadmap</span>
+              <span>05 / Credentials</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-title text-white">
-              Professional Certifications &amp; Ongoing Roadmap
+              Certifications and study plans
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: "Fortinet Certified Associate (FCA)", org: "Fortinet", status: "Earned & Verified (Jan 2026)", color: "border-red-500/25 text-red-400 bg-red-950/20" },
-              { title: "In the Trenches: SOC", org: "EC-Council", status: "Earned & Verified", color: "border-emerald-500/25 text-emerald-400 bg-emerald-950/20" },
+              { title: "Fortinet Certified Associate (FCA)", org: "Fortinet", status: "Earned (Jan 2026)", color: "border-red-500/25 text-red-400 bg-red-950/20" },
+              { title: "In the Trenches: SOC", org: "EC-Council", status: "Earned", color: "border-emerald-500/25 text-emerald-400 bg-emerald-950/20" },
               { title: "eJPT (Junior Penetration Tester)", org: "eLearnSecurity", status: "In Progress (Target: Q4 2026)", color: "border-purple-500/25 text-purple-400 bg-purple-950/20" },
               { title: "Certified Ethical Hacker (CEH v13)", org: "EC-Council", status: "In Progress (Target: 2026)", color: "border-blue-500/25 text-blue-400 bg-blue-950/20" },
               { title: "CISSP (Information Systems Security)", org: "ISC2", status: "Targeted (Q3 2027)", color: "border-indigo-500/25 text-indigo-400 bg-indigo-950/20" },
@@ -1744,10 +1447,10 @@ export default function Home() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>05.2 // Academic Higher Education</span>
+              <span>06 / Education</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-title text-white">
-              Degrees &amp; Cybersecurity Qualifications
+              Degrees and diplomas
             </h2>
           </div>
 
@@ -1802,14 +1505,14 @@ export default function Home() {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
                 <BookOpen className="w-3.5 h-3.5" />
-                <span>07 // Technical Publications &amp; Field Blueprints</span>
+                <span>07 / Writing</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold font-title text-white">
-                Technical Write-Ups &amp; Defense Blueprints
+                Technical articles
               </h2>
             </div>
             <p className="text-xs font-mono text-slate-400 max-w-sm">
-              Sanitized threat hunting methodology, Active Directory attack chain reproductions, and compliance automation scripts.
+              Notes on threat hunting, Active Directory security and compliance automation.
             </p>
           </div>
 
@@ -1851,10 +1554,10 @@ export default function Home() {
         <section className="space-y-6 pt-4">
           <div className="space-y-1">
             <div className="text-[11px] font-mono text-slate-400 font-bold uppercase tracking-wider">
-              08 // Breadth &amp; Engineering Diversity
+              08 / Independent work
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold font-title text-white">
-              Beyond Security &mdash; The Triad Ecosystem
+              Other projects
             </h2>
           </div>
 
@@ -1968,27 +1671,34 @@ export default function Home() {
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
               <Shield className="w-3.5 h-3.5" />
-              <span>09 // Professional Summary</span>
+              <span>09 / About</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold font-title text-white">
-              Executive Profile &amp; Philosophy
+              Professional background
             </h2>
           </div>
 
           <div className="p-8 rounded-[24px] bg-slate-900/60 border border-emerald-500/15 backdrop-blur-xl space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
             <p>
-              <strong>Cybersecurity Engineer &amp; NGFW Architect at Ebix Technologies (Client: NIC, MeitY Govt. of India)</strong>, architecting default-deny NGFW estates (Palo Alto, Check Point, Fortinet) and managing SentinelOne, Deep Security, and Wazuh deployments across 750+ regional government endpoints.
+              <strong>At Ebix Technologies</strong>, I support NIC by configuring default-deny firewall policies (Palo Alto, Check Point, Fortinet) and managing SentinelOne, Deep Security, and Wazuh deployments across 750+ regional government endpoints.
             </p>
             <p>
-              <strong>Primary CERT-In Incident Responder</strong> with hands-on proficiency in Active Directory attack-path analysis (Kerberoasting, AS-REP Roasting, DCSync, Pass-the-Hash, Delegation Abuse), web &amp; infrastructure VAPT, and digital forensics.
+              <strong>I coordinate incident response</strong> for CERT-In cases. My work includes Active Directory attack-path analysis (Kerberoasting, AS-REP Roasting, DCSync, Pass-the-Hash, Delegation Abuse), web &amp; infrastructure VAPT, and digital forensics.
             </p>
             <p>
-              <strong>Prior 24x7 CNI SOC Threat Hunter at Nuclear Fuel Complex (DAE)</strong>, conducting proactive threat hunts, reverse-engineering malware payloads, and tuning SIEM correlation rules to boost true-positive rates by 35%.
+              <strong>At the Nuclear Fuel Complex (DAE)</strong>, I investigated threats and analyzed malware in a 24-hour security operations centre. After I tuned SIEM correlation rules, the true-positive rate rose by 35%.
             </p>
             <p>
-              Pursuing an <strong>MBA in Cybersecurity (Chitkara University)</strong>, B.Tech CSE (Manipal University Jaipur), holding <strong>Fortinet FCA</strong> and <strong>EC-Council SOC</strong>, with target completion for <strong>eJPT, CEH v13, CISSP, and OSCP</strong>.
+              I earned my B.Tech in computer science and engineering at Manipal University Jaipur and am pursuing an <strong>MBA in Cybersecurity at Chitkara University</strong>. I hold the Fortinet FCA and EC-Council SOC credentials. My study plans include eJPT, CEH v13, CISSP and OSCP.
             </p>
           </div>
+
+          <details className="availability">
+            <summary>Availability, relocation and languages</summary>
+            <p>My notice period is 60 days, negotiable. I work on site in Patna for an employer headquartered in Noida.</p>
+            <p>I’m open to Delhi NCR, Bengaluru, Chennai, Hyderabad, Pune, Mumbai and Jaipur, as well as the UAE, Singapore, UK, Germany, other EU countries and the US.</p>
+            <p>Hindi (native) · English (professional)</p>
+          </details>
         </section>
 
         {/* SECTION: CONTACT & RECRUITER REACH */}
@@ -1997,11 +1707,11 @@ export default function Home() {
             <div className="space-y-2 text-center max-w-2xl mx-auto">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-[#FF4B32]/10 border border-emerald-500/20 text-emerald-400">
                 <Mail className="w-3.5 h-3.5" />
-                <span>DIRECT_CONTACT // OPEN_TO_OPPORTUNITIES</span>
+                <span>10 / Contact</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold font-title text-white">Let&apos;s Connect</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold font-title text-white">Get in touch</h2>
               <p className="text-sm sm:text-base text-slate-300">
-                Open for high-impact Cybersecurity Engineer, Purple Teamer, and SOC Lead roles.
+                I’m open to roles in security engineering, purple teaming and SOC leadership.
               </p>
               <div className="pt-2 text-xs font-mono font-bold text-emerald-400 flex items-center justify-center gap-2">
                 <MapPin className="w-3.5 h-3.5" />
@@ -2113,13 +1823,13 @@ export default function Home() {
                 </span>
               </div>
               <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
-                Engineering resilient infrastructure, sovereign network telemetry (State Operations Grid), purple team defenses, and shift-left automation for critical government and institutional environments.
+                Cybersecurity engineering, vulnerability management and incident response in Patna, India.
               </p>
               <div className="flex items-center gap-2 pt-1 font-mono text-[11px] text-emerald-400">
                 <span className="relative flex h-2 w-2">
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
                 </span>
-                <span>Operational Status: All Systems Nominal</span>
+                <span>Patna, India</span>
               </div>
             </div>
 
@@ -2127,12 +1837,12 @@ export default function Home() {
             <div className="space-y-3 font-mono">
               <div className="text-[11px] font-bold uppercase tracking-widest text-white">Navigation</div>
               <ul className="space-y-2 text-xs text-slate-400">
-                <li><a href="#home" className="hover:text-emerald-400 transition-colors">Command Center</a></li>
+                <li><a href="#home" className="hover:text-emerald-400 transition-colors">Home</a></li>
                 <li><a href="#skills" className="hover:text-emerald-400 transition-colors">Skills &amp; Toolchains</a></li>
                 <li><a href="#projects" className="hover:text-emerald-400 transition-colors">CNI Projects &amp; Dossiers</a></li>
                 <li><a href="#experience" className="hover:text-emerald-400 transition-colors">Enterprise Experience</a></li>
-                <li><a href="#writeups" className="hover:text-emerald-400 transition-colors">Field Blueprints</a></li>
-                <li><a href="#contact" className="hover:text-emerald-400 transition-colors">Direct Reach</a></li>
+                <li><a href="#writeups" className="hover:text-emerald-400 transition-colors">Technical writing</a></li>
+                <li><a href="#contact" className="hover:text-emerald-400 transition-colors">Contact</a></li>
               </ul>
             </div>
 
@@ -2167,10 +1877,10 @@ export default function Home() {
               &copy; {new Date().getFullYear()} Aditya Jain &bull; All Rights Reserved.
             </div>
             <div className="flex items-center gap-4 flex-wrap">
-              <span>State NOC Sovereign Blueprint</span>
-              <span>&bull;</span>
-              <span>Next.js App Router Architecture</span>
-              <span>&bull;</span>
+              <a href="#about">About</a>
+              <a href="https://adityasec32.systems">AdityaSec</a>
+              <a href="https://cyberkarma.me/privacy/">CyberKarma privacy</a>
+              <a href="https://cyberkarma.me/terms/">CyberKarma terms</a>
               <a href="#home" className="text-emerald-400 hover:underline">Back to top &uarr;</a>
             </div>
           </div>
@@ -2428,7 +2138,7 @@ export default function Home() {
 
               <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
                 <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono text-emerald-300">
-                  <strong className="text-emerald-400">Verified Impact:</strong> {selectedProjectModal.impactHighlight}
+                  <strong className="text-emerald-400">Reported results:</strong> {selectedProjectModal.impactHighlight}
                 </div>
 
                 <div className="space-y-2">

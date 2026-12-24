@@ -235,7 +235,7 @@ export default function Home() {
         </div>
       </div>
 
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 space-y-24 relative z-10">
+      <main id="main-content" className="archive flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 space-y-24 relative z-10">
         
         {/* HERO SECTION */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[calc(100vh-12rem)]">
@@ -250,7 +250,7 @@ export default function Home() {
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-600 max-w-2xl leading-relaxed">
-              Versatile Cybersecurity Engineer with <strong>4+ years of enterprise experience</strong> in Security Operations, Threat Hunting, and Vulnerability Management across India’s national government IT infrastructure.
+              I’m a cybersecurity engineer with <strong>more than four years of experience</strong> in security operations, threat hunting and vulnerability management for government networks in India.
             </p>
 
             {/* Quick Action Stats */}
@@ -258,7 +258,7 @@ export default function Home() {
               {[
                 { label: "Years SecOps", value: "4+" },
                 { label: "Govt Endpoints", value: "750+" },
-                { label: "Audits Automated", value: "120+" },
+                { label: "Policy checks", value: "120+" },
                 { label: "Effort Saved", value: "60%" }
               ].map((stat, i) => (
                 <div key={i} className="p-4 bg-white/60 border border-black/5 rounded-[20px] backdrop-blur-xl shadow-sm flex flex-col items-center justify-center text-center hover:bg-white/90 transition-colors">

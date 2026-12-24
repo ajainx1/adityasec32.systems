@@ -283,7 +283,7 @@ export default function ProjectsPage() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 relative z-10">
+      <main id="main-content" className="archive max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 relative z-10">
         
         {/* Page Hero */}
         <div className="space-y-4 max-w-3xl">
@@ -297,7 +297,7 @@ export default function ProjectsPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed">
-            Enterprise case studies, sanitized government security tooling, interactive diagnostic engines, and open-source purple team frameworks.
+            Search case studies, diagnostic tools and open-source projects by technology or area of practice.
           </p>
         </div>
 
