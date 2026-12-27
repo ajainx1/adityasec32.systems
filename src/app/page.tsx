@@ -338,7 +338,7 @@ interface ProjectCard {
 
 const PROJECTS_DATA: ProjectCard[] = [
   {
-    id: "uptime-kuma-10-133-22-8",
+    id: "uptime-kuma-state-noc",
     title: "State NOC Telemetry Engine",
     category: "cni",
     categoryLabel: "CNI Infrastructure & Telemetry",

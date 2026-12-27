@@ -36,7 +36,7 @@ interface Project {
 
 const ALL_PROJECTS: Project[] = [
   {
-    id: "uptime-kuma-10-133-22-8",
+    id: "uptime-kuma-state-noc",
     title: "State NOC Telemetry Engine",
     category: "Enterprise",
     badge: "Government Case Study (Sanitized)",
@@ -54,7 +54,7 @@ const ALL_PROJECTS: Project[] = [
     ctaText: "View Watermarked Technical Dossier (PDF)"
   },
   {
-    id: "nodejs-kernel-architecture-10-133-22-8",
+    id: "nodejs-kernel-architecture-noc",
     title: "High-Concurrency Node.js Kernel & Socket.IO Telemetry",
     category: "Case Study",
     badge: "Government Case Study (Sanitized)",
@@ -71,7 +71,7 @@ const ALL_PROJECTS: Project[] = [
     ctaText: "View Kernel Architecture Specs (PDF)"
   },
   {
-    id: "wan-ping-timing-matrix-10-133-22-8",
+    id: "wan-ping-timing-matrix-noc",
     title: "State NOC 38-District WAN Latency & Telemetry Timing Matrix",
     category: "Case Study",
     badge: "Government Case Study (Sanitized)",
