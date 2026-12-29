@@ -826,7 +826,7 @@ export default function Home() {
             {sections.map(label => <a key={label} href={"#" + label.toLowerCase()}>
               {label === "Writeups" ? "Writing" : label}
             </a>)}
-            <Link href="/charity-quiz">CyberKarma ↗</Link>
+            <a href="https://cyberkarma.me/" target="_blank" rel="noopener noreferrer">CyberKarma ↗</a>
           </nav>
           <div className="controls">
             <button onClick={toggleTheme} aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"}>

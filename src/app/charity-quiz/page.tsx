@@ -1,9 +1,12 @@
 import React from 'react';
 import CharityQuizClient from '@/components/charity/CharityQuizClient';
+import RedirectClient from '@/components/RedirectClient';
 import { ToastProvider } from '@/components/js/ToastContext';
 import { Metadata } from 'next';
 
-export const metadata: Metadata = {
+const isCyberKarmaSite = process.env.NEXT_PUBLIC_SITE_MODE === 'cyberkarma';
+
+const cyberKarmaMetadata: Metadata = {
   title: 'Cyber Free Rice 🐾 — #1 Competitive Exam Prep & Free Trivia to Feed Stray Dogs in Patna | CyberKarma.me',
   description: 'Level up your skills to #1 in BPSC, UPSC, SSC, Tech & Science while donating real bowls of rice and vet care to stray dogs across Patna, Bihar. 100% Free AI Mock Tests, Worldwide Philanthropy & 110+ Verified Field Photos.',
   keywords: [
@@ -89,6 +92,20 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest-quiz.json',
 };
+
+export const metadata: Metadata = isCyberKarmaSite
+  ? cyberKarmaMetadata
+  : {
+      title: 'Redirecting to CyberKarma | cyberkarma.me',
+      description: 'CyberKarma has moved to its official portal at https://cyberkarma.me/.',
+      alternates: {
+        canonical: 'https://cyberkarma.me/',
+      },
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
 
 const jsonLdWebApp = {
   "@context": "https://schema.org",
@@ -315,6 +332,10 @@ const jsonLdSocialEvent = {
 };
 
 export default function CharityQuizPage() {
+  if (!isCyberKarmaSite) {
+    return <RedirectClient targetUrl="https://cyberkarma.me/" label="CyberKarma" />;
+  }
+
   const combinedJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
